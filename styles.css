@@ -1,0 +1,180 @@
+/* ========================================
+   CUSTOM ANIMATIONS
+======================================== */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* ========================================
+   SCALE ANIMATION FOR NUMBERS
+======================================== */
+
+.scale-110 {
+    transition: transform 0.3s ease;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ========================================
+   TRANSACTION ITEM STYLES
+======================================== */
+
+.transaction-item {
+    transition: all 0.3s ease;
+}
+
+.transaction-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ========================================
+   BUTTON HOVER EFFECTS
+======================================== */
+
+.btn-hover-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hover-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-hover-effect:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   EMPTY STATE ANIMATION
+======================================== */
+
+.empty-state {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+======================================== */
+
+@media (max-width: 768px) {
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+}
+
+/* ========================================
+   SMOOTH TRANSITIONS
+======================================== */
+
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   FOCUS STYLES FOR ACCESSIBILITY
+======================================== */
+
+input:focus,
+button:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   CUSTOM RADIO BUTTON STYLES
+======================================== */
+
+.radio-custom {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ========================================
+   DELETE BUTTON PULSE ANIMATION
+======================================== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.delete-btn:active {
+    animation: pulse 0.3s ease;
+}

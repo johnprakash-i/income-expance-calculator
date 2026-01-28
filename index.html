@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Expense Calculator</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen py-8 px-4">
+    
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <header class="text-center mb-8 slide-in">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-wallet text-indigo-600 mr-3"></i>
+                Finance Tracker
+            </h1>
+            <p class="text-gray-600 text-lg">Manage your income and expenses efficiently</p>
+        </header>
+
+        <!-- Dashboard Cards - Total Income, Expense, Balance -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Total Income Card -->
+            <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl shadow-lg p-6 text-white slide-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-green-100 text-sm font-medium mb-1">Total Income</p>
+                        <h2 class="text-3xl font-bold" id="totalIncome">₹0.00</h2>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full p-4">
+                        <i class="fas fa-arrow-up text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Expense Card -->
+            <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-2xl shadow-lg p-6 text-white slide-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-red-100 text-sm font-medium mb-1">Total Expenses</p>
+                        <h2 class="text-3xl font-bold" id="totalExpense">₹0.00</h2>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full p-4">
+                        <i class="fas fa-arrow-down text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Balance Card -->
+            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white slide-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-indigo-100 text-sm font-medium mb-1">Net Balance</p>
+                        <h2 class="text-3xl font-bold" id="netBalance">₹0.00</h2>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full p-4">
+                        <i class="fas fa-balance-scale text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column - Input Form -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-xl p-6 slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-plus-circle text-indigo-600 mr-2"></i>
+                        Add Transaction
+                    </h3>
+                    
+                    <form id="transactionForm" class="space-y-4">
+                        
+                        <!-- Type Selection (Income/Expense) -->
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-3">Type</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center cursor-pointer flex-1">
+                                    <input type="radio" name="type" value="income" class="hidden peer" checked>
+                                    <div class="flex-1 text-center py-3 px-4 rounded-lg border-2 border-gray-200 peer-checked:border-green-500 peer-checked:bg-green-50 peer-checked:text-green-700 transition-all duration-200 font-semibold">
+                                        <i class="fas fa-arrow-up mr-2"></i>Income
+                                    </div>
+                                </label>
+                                <label class="flex items-center cursor-pointer flex-1">
+                                    <input type="radio" name="type" value="expense" class="hidden peer">
+                                    <div class="flex-1 text-center py-3 px-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 peer-checked:text-red-700 transition-all duration-200 font-semibold">
+                                        <i class="fas fa-arrow-down mr-2"></i>Expense
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Description Input -->
+                        <div>
+                            <label for="description" class="block text-gray-700 font-semibold mb-2">
+                                Description
+                            </label>
+                            <input 
+                                type="text" 
+                                id="description" 
+                                placeholder="e.g., Salary, Groceries, Rent" 
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-indigo-500 focus:outline-none transition-colors duration-200"
+                                required
+                            >
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div>
+                            <label for="amount" class="block text-gray-700 font-semibold mb-2">
+                                Amount (₹)
+                            </label>
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                placeholder="0.00" 
+                                step="0.01"
+                                min="0.01"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-indigo-500 focus:outline-none transition-colors duration-200"
+                                required
+                            >
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex gap-3 pt-2">
+                            <button 
+                                type="submit" 
+                                id="submitBtn"
+                                class="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                            >
+                                <i class="fas fa-plus mr-2"></i>Add
+                            </button>
+                            <button 
+                                type="button" 
+                                id="resetBtn"
+                                class="bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-all duration-200"
+                            >
+                                <i class="fas fa-redo mr-2"></i>Reset
+                            </button>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column - Transaction List -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-xl p-6 slide-in">
+                    
+                    <!-- Header with Filters -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-list text-indigo-600 mr-2"></i>
+                            Transactions
+                        </h3>
+                        
+                        <!-- Filter Buttons -->
+                        <div class="flex gap-2 bg-gray-100 p-1 rounded-lg">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="filter" value="all" class="hidden peer" checked>
+                                <div class="px-4 py-2 rounded-md peer-checked:bg-indigo-600 peer-checked:text-white text-gray-700 font-medium transition-all duration-200">
+                                    All
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="filter" value="income" class="hidden peer">
+                                <div class="px-4 py-2 rounded-md peer-checked:bg-green-600 peer-checked:text-white text-gray-700 font-medium transition-all duration-200">
+                                    Income
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="filter" value="expense" class="hidden peer">
+                                <div class="px-4 py-2 rounded-md peer-checked:bg-red-600 peer-checked:text-white text-gray-700 font-medium transition-all duration-200">
+                                    Expenses
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Transaction List Container -->
+                    <div id="transactionList" class="space-y-3 max-h-[600px] overflow-y-auto custom-scrollbar pr-2">
+                        <!-- Transactions will be dynamically added here -->
+                        <div class="text-center py-12 text-gray-400">
+                            <i class="fas fa-inbox text-6xl mb-4"></i>
+                            <p class="text-lg">No transactions yet. Start by adding one!</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- JavaScript will be added in next steps -->
+    <script src="script.js"></script>
+    
+</body>
+</html>
